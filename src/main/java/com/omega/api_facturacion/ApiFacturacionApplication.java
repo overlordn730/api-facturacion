@@ -9,5 +9,4 @@ public class ApiFacturacionApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(ApiFacturacionApplication.class, args);
 	}
-
 }

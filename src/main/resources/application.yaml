@@ -1,10 +1,10 @@
 spring:
   application:
-    name: api-rest-utilitario
+    name: api-facturacion
 
 ---
 server:
-  port: 7777
+  port: 8080
 spring:
   config:
     activate:
@@ -29,7 +29,7 @@ spring:
 
 ---
 server:
-  port: 7777
+  port: 8080
 spring:
   config:
     activate:
