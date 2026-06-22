@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: api-rest-utilitario
+
+---
+server:
+  port: 7777
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521/orclpdb
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+      idle-timeout: 30000
+      pool-name: HikariDevPool
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+  jackson:
+    mapper:
+      sort-properties-alphabetically: false
+
+---
+server:
+  port: 7777
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: jdbc:oracle:thin:@${DB_HOST}:1521/${DB_SERVICE}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 10
+      idle-timeout: 60000
+      pool-name: HikariProdPool
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+  jackson:
+    mapper:
+      sort-properties-alphabetically: false
